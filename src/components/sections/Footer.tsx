@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { links, nav } from '../../content'
+import { LogoWord } from '../logo/LogoWord'
 
 export function Footer() {
   const ref = useRef<HTMLElement>(null)
@@ -23,7 +24,9 @@ export function Footer() {
         <p className="footer__place">Unidade Acadêmica de Informática · IFPB Campus João Pessoa</p>
       </div>
       <div className="footer__mark" aria-hidden="true">
-        <motion.img src="/img/logo-word.svg" alt="" width={504} height={99} style={reduce ? undefined : { y }} />
+        <motion.div style={reduce ? undefined : { y }}>
+          <LogoWord className="footer__word" inView stagger={0.14} draw={1.1} />
+        </motion.div>
       </div>
     </footer>
   )

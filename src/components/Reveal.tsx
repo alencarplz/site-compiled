@@ -48,8 +48,30 @@ export function Item({ children, className, as = 'div', y = 24, style }: {
   return <MotionTag className={className} style={style} variants={variants}>{children}</MotionTag>
 }
 
+// Marca-texto da identidade (posts do Instagram): bloco verde atrás da palavra.
+// O bloco cresce da esquerda para a direita quando a palavra entra na tela.
+export function Highlight({ children, delay = 0.55 }: { children: ReactNode; delay?: number }) {
+  const reduce = useReducedMotion()
+  if (reduce) return <span className="hl" style={{ backgroundSize: '100% 100%', color: 'var(--mark-ink)' }}>{children}</span>
+  // herda hidden/show do título em volta (LinesTitle), então dispara junto com ele
+  const variants: Variants = {
+    hidden: { backgroundSize: '0% 100%', color: 'var(--heading)' },
+    show: { backgroundSize: '100% 100%', color: 'var(--mark-ink)', transition: { duration: 0.5, delay, ease: [0.65, 0, 0.35, 1] } },
+  }
+  return <motion.span className="hl" variants={variants}>{children}</motion.span>
+}
+
+// Envolve a palavra `word` (primeira ocorrência) num Highlight.
+function mark(line: ReactNode, word?: string): ReactNode {
+  if (!word || typeof line !== 'string') return line
+  const i = line.indexOf(word)
+  if (i < 0) return line
+  return <>{line.slice(0, i)}<Highlight>{word}</Highlight>{line.slice(i + word.length)}</>
+}
+
 // Título que sobe linha a linha por trás de uma máscara. Tem gatilho próprio.
-export function LinesTitle({ lines, as = 'h2', className }: { lines: ReactNode[]; as?: ElementType; className?: string }) {
+// `highlight`: palavra que recebe o marca-texto verde.
+export function LinesTitle({ lines, as = 'h2', className, highlight }: { lines: ReactNode[]; as?: ElementType; className?: string; highlight?: string }) {
   const reduce = useReducedMotion()
   const Tag = m(as)
   const group: Variants = { hidden: {}, show: { transition: { staggerChildren: reduce ? 0 : 0.09 } } }
@@ -61,7 +83,7 @@ export function LinesTitle({ lines, as = 'h2', className }: { lines: ReactNode[]
     <Tag className={className} variants={group} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.6 }}>
       {lines.map((l, i) => (
         <span className="mask-line" key={i}>
-          <motion.span className="mask-line__inner" variants={line}>{l}</motion.span>
+          <motion.span className="mask-line__inner" variants={line}>{mark(l, highlight)}</motion.span>
         </span>
       ))}
     </Tag>

@@ -1,12 +1,12 @@
-// Hero: título em cascata, sala em pixel art com a TV ligando, e ao rolar a câmera
-// entra na tela da TV. A tela tem a mesma cor do fundo da página, então a próxima
-// seção começa "dentro" do computador.
+// Hero: tagline em cascata no topo, a sala em pixel art como peça central e, ao rolar,
+// a câmera entra na tela da TV. A TV digita "alguém precisava dar o primeiro passo".
+// A tela tem a mesma cor do fundo da página, então a próxima seção começa "dentro" do computador.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue, type Variants } from 'framer-motion'
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { hero, links } from '../../content'
 import { PixelField } from './PixelField'
-import { Scramble } from './Scramble'
+import { Highlight } from '../Reveal'
 import { PixelClock } from './PixelClock'
 import './hero.css'
 
@@ -81,7 +81,8 @@ export function Hero({ ready }: { ready: boolean }) {
   const copyOpacity = useTransform(scrollYProgress, [0, 0.16], [1, 0])
   const copyY = useTransform(scrollYProgress, [0, 0.2], [0, -48])
   const fieldOpacity = useTransform(scrollYProgress, [0, 0.3], [1, 0])
-  const hintOpacity = useTransform(scrollYProgress, [0, 0.05], [1, 0])
+  // degradê que apaga a base da sala em repouso; some assim que o zoom começa
+  const baseFade = useTransform(k, [0, 0.12], [1, 0])
   const termOpacity = useTransform(k, [0.5, 0.7], [1, 0])
   const tvLemaOpacity = useTransform(k, [0.1, 0.25], [1, 0])
   const lemaWords = ['grow', 'share', 'connect', 'build']
@@ -99,7 +100,7 @@ export function Hero({ ready }: { ready: boolean }) {
     show: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.6, delay: reduce ? 0 : delay, ease } },
   })
 
-  const firstLine = hero.title[0].split(' ')
+  const titleLines = hero.title.map((l) => l.split(' '))
   const state = ready ? 'show' : 'hidden'
 
   return (
@@ -111,34 +112,28 @@ export function Hero({ ready }: { ready: boolean }) {
 
         <motion.div className="hero__head" style={reduce ? undefined : { opacity: copyOpacity, y: copyY }}>
           <motion.h1 className="hero__title" variants={words} initial="hidden" animate={state} aria-label={hero.title.join(' ')}>
-            <span className="hero__line" aria-hidden="true">
-              {firstLine.map((w, i) => (
-                <span className="hero__mask" key={i}><motion.span className="hero__word" variants={word}>{w}</motion.span></span>
-              ))}
-            </span>
-            <span className="hero__line" aria-hidden="true">
-              <span className="hero__mask"><motion.span className="hero__word" variants={word}>o</motion.span></span>
-              <span className="hero__mask">
-                <motion.span className="hero__word hero__word--pixel" variants={word}>
-                  <Scramble text="primeiro passo." start={ready} duration={1100} />
-                </motion.span>
+            {titleLines.map((line, l) => (
+              <span className="hero__line" aria-hidden="true" key={l}>
+                {line.map((w, i) => (
+                  <span className="hero__mask" key={i}>
+                    <motion.span className="hero__word" variants={word}>
+                      {w === hero.highlight ? <Highlight delay={0.6}>{w}</Highlight> : w}
+                    </motion.span>
+                  </span>
+                ))}
               </span>
-            </span>
+            ))}
           </motion.h1>
-
+          <motion.p className="hero__body" variants={after(0.55)} initial="hidden" animate={state}>{hero.body}</motion.p>
+          <motion.div className="hero__actions" variants={after(0.7)} initial="hidden" animate={state}>
+            <a className="btn btn--primary" href="#participar">
+              {hero.cta}
+              <ArrowUpRight aria-hidden="true" size={18} strokeWidth={1.8} />
+            </a>
+            <a className="btn btn--text" href="#palestra">{hero.secondary}</a>
+          </motion.div>
         </motion.div>
 
-        <div className="hero__lower">
-          <motion.div className="hero__aside" style={reduce ? undefined : { opacity: copyOpacity, y: copyY }}>
-            <motion.p className="hero__body" variants={after(0.75)} initial="hidden" animate={state}>{hero.body}</motion.p>
-            <motion.div className="hero__actions" variants={after(0.9)} initial="hidden" animate={state}>
-              <a className="btn btn--primary" href="#participar">
-                {hero.cta}
-                <ArrowUpRight aria-hidden="true" size={18} strokeWidth={1.8} />
-              </a>
-              <a className="btn btn--text" href="#palestra">{hero.secondary}</a>
-            </motion.div>
-          </motion.div>
         <div className="hero__stage">
           <motion.div
             ref={room}
@@ -163,8 +158,8 @@ export function Hero({ ready }: { ready: boolean }) {
                 <div className="tv">
                   <motion.div className="tv__term" style={reduce ? undefined : { opacity: termOpacity }}>
                     <p className="tv__line" style={{ ['--d' as string]: 0 }}><span className="tv__prompt">visitor@compiled:~$</span> compiled --start</p>
-                    <p className="tv__line" style={{ ['--d' as string]: 1 }}>carregando comunidade...</p>
-                    <p className="tv__line tv__line--ok" style={{ ['--d' as string]: 2 }}>pronto.</p>
+                    <p className="tv__line tv__line--say" style={{ ['--d' as string]: 1 }}>{hero.terminal[0]}</p>
+                    <p className="tv__line tv__line--ok" style={{ ['--d' as string]: 2.4 }}>{hero.terminal[1]}</p>
                   </motion.div>
                   <motion.p className="tv__lema" style={reduce ? undefined : { opacity: tvLemaOpacity }}>
                     <span>grow</span><span>share</span><span>connect</span><span>build<i className="tv__cursor" /></span>
@@ -186,7 +181,8 @@ export function Hero({ ready }: { ready: boolean }) {
             </motion.div>
           </motion.div>
         </div>
-        </div>
+
+        <motion.div className="hero__base-fade" aria-hidden="true" style={reduce ? undefined : { opacity: baseFade }} />
 
         {!reduce && (
           <p className="hero__lema" aria-hidden="true">
@@ -194,12 +190,6 @@ export function Hero({ ready }: { ready: boolean }) {
           </p>
         )}
 
-        <motion.div className="hero__hint" style={{ opacity: hintOpacity }}>
-          <motion.a href="#sobre" initial={{ opacity: 0 }} animate={ready ? { opacity: 1 } : undefined} transition={{ delay: reduce ? 0 : 2.2 }}>
-            <ArrowDown aria-hidden="true" size={16} strokeWidth={1.8} />
-            Role para entrar na tela
-          </motion.a>
-        </motion.div>
       </div>
     </section>
   )

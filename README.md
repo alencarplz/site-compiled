@@ -7,38 +7,46 @@ Feita por estudantes, aberta a todos os cursos.
 
 `grow · share · connect · build`
 
-[Demo em vídeo](demo/compiled-demo.mp4) · [Como rodar](#como-rodar) · [Estrutura](#estrutura-do-projeto) · [Como editar](#como-editar-o-conteúdo) · [Deploy](#deploy)
+[Demo em vídeo](demo/compiled-demo.mp4) · [Design system](design-system/README.md) · [Como rodar](#como-rodar) · [Estrutura](#estrutura-do-projeto) · [Como editar](#como-editar-o-conteúdo) · [Deploy](#deploy)
 
 </div>
 
 ---
 
-<a href="demo/compiled-demo.mp4"><img src="docs/hero.jpg" alt="Hero da landing page: título em cascata ao lado da sala em pixel art com a TV ligada" /></a>
+<a href="demo/compiled-demo.mp4"><img src="demo/compiled-demo.jpg" alt="O site num MacBook: título da hero com o marca-texto verde e a sala em pixel art com a TV ligada" /></a>
 
-> Clique na imagem para ver a demo completa em vídeo (72 s, 1440×900).
+> Clique na imagem para ver a demo em vídeo (28 s).
 
 ## Sobre o site
 
-Landing page da Compiled com direção visual escura, pixel art e muita micro-interação. O momento principal é a hero: uma sala em pixel art em que a TV liga e mostra um terminal. Ao rolar a página, a câmera entra na tela da TV até ela ocupar tudo, e o lema da comunidade toma a tela. A tela da TV tem a mesma cor do fundo do site, então a próxima seção começa "dentro do computador".
+Landing page da Compiled com tema claro e escuro, a identidade do Instagram (roxo nos títulos, verde do ∞ como marca-texto, títulos condensados), pixel art e muita micro-interação. O momento principal é a hero: uma sala em pixel art em que a TV liga e mostra um terminal. Ao rolar a página, a câmera entra na tela da TV até ela ocupar tudo, e o lema da comunidade toma a tela. A tela da TV tem a mesma cor do fundo do site, então a próxima seção começa "dentro do computador".
 
 | Zoom na TV | Números em cards | Galeria em bento |
 |---|---|---|
 | <img src="docs/lema.jpg" alt="Lema grow, share, connect, build ocupando a tela depois do zoom" /> | <img src="docs/numeros.jpg" alt="Cards com os números da comunidade" /> | <img src="docs/galeria.jpg" alt="Galeria da primeira palestra em grade bento" /> |
 
-| Diretoria | Participar | Celular |
+| Diretoria | Mapa | Participar |
 |---|---|---|
-| <img src="docs/diretoria.jpg" alt="Lista da diretoria com avatares em pixel" /> | <img src="docs/participar.jpg" alt="Seção de participação com passos, contatos e perguntas frequentes" /> | <img src="docs/mobile.jpg" alt="Hero no celular" width="220" /> |
+| <img src="docs/diretoria.jpg" alt="Lista da diretoria com avatares em pixel" /> | <img src="docs/mapa.jpg" alt="Mapa do Brasil em pontos com a Paraíba em verde e João Pessoa marcada" /> | <img src="docs/participar.jpg" alt="Seção de participação com passos e contatos" /> |
+
+<p align="center"><img src="docs/mobile.jpg" alt="Hero no celular" width="260" /></p>
 
 ## Interações
 
+**Abertura**
+- Uma splash rápida: o ∞ da logo se desenha no meio da tela, como um traço só, e a página entra em cascata.
+- Na navbar, o ∞ e a palavra "compiled" também se desenham pelo contorno.
+
 **Hero**
-- O título entra palavra por palavra, e "primeiro passo." decodifica de símbolos aleatórios até as letras certas.
+- O título entra palavra por palavra, e "computação" ganha o marca-texto verde dos posts do Instagram.
 - No fundo, uma grade de pixels esquenta em verde por onde o cursor passa e esfria sozinha.
-- Na sala, a TV liga com efeito de tubo e o terminal digita `compiled --start`.
+- Na sala, a TV liga com efeito de tubo e o terminal digita "alguém precisava dar o primeiro passo." e "então nós decidimos ser esse alguém."
 - O relógio da parede mostra a **hora real de João Pessoa**, desenhado no mesmo pixel da ilustração.
 - Os pôsteres, os livros da estante, o globo e o servidor são clicáveis e levam às seções.
 
 **Navegação**
+- Scroll suave com [Lenis](https://lenis.darkroom.engineering), inclusive nos links do menu.
+- Botão de tema claro e escuro: a cor nova cresce num círculo saindo do botão, e a escolha fica salva.
 - A navbar é larga e transparente no topo, e vira uma cápsula de vidro ao rolar.
 - A palavra "compiled" recolhe até sobrar o ∞, e a seção atual fica marcada.
 - No celular, o menu abre em cascata e fecha com Esc ou com um toque fora.
@@ -47,12 +55,12 @@ Landing page da Compiled com direção visual escura, pixel art e muita micro-in
 - **Sobre:** o manifesto acende palavra por palavra conforme a leitura, e os números contam ao aparecer.
 - **Palestra:** a data em pixel gigante, a galeria em bento com zoom e legenda no hover, e a linha do tempo que se desenha com o scroll.
 - **Diretoria:** cada co-fundador tem a cor de um livro da estante, e o avatar "levanta" no hover.
-- **Origem:** um globo de pontos que gira sozinho e responde a arraste ou às setas do teclado, com o marcador em João Pessoa.
+- **Origem:** o mapa do Brasil em pontos, feito com a malha territorial do IBGE. A Paraíba fica em verde, e os pontos acendem em onda saindo de João Pessoa.
 - **Participar:** os passos para entrar, o botão de copiar o e-mail com confirmação e as perguntas frequentes que abrem e fecham.
 
 **Acessibilidade**
-- Respeita "reduzir movimento" do sistema: as animações são desligadas e o zoom vira uma hero estática.
-- Todos os textos passam o contraste AA (o mais fraco fica em 6,5:1).
+- Respeita "reduzir movimento" do sistema: sem splash, sem scroll suave, as animações são desligadas e o zoom vira uma hero estática.
+- Todos os textos passam o contraste AA nos dois temas.
 - Tem link "Pular para o conteúdo", foco visível e textos alternativos nas imagens.
 - O título animado tem a frase completa para leitores de tela.
 
@@ -62,9 +70,10 @@ Landing page da Compiled com direção visual escura, pixel art e muita micro-in
 |---|---|
 | Build | [Vite](https://vite.dev) |
 | Interface | [React](https://react.dev) + TypeScript |
-| Animação | [framer-motion](https://motion.dev) (scroll, cascata, transições) + Canvas 2D (grade de calor e globo) |
+| Animação | [framer-motion](https://motion.dev) (scroll, cascata, transições) + Canvas 2D (grade de calor e mapa) |
+| Scroll suave | [Lenis](https://lenis.darkroom.engineering) |
 | Ícones | [lucide-react](https://lucide.dev) |
-| Fontes | [Geist, Geist Mono](https://vercel.com/font) e [Silkscreen](https://fonts.google.com/specimen/Silkscreen) pelo Google Fonts |
+| Fontes | [Archivo](https://fonts.google.com/specimen/Archivo) (títulos condensados), [Geist, Geist Mono](https://vercel.com/font) e [Silkscreen](https://fonts.google.com/specimen/Silkscreen) pelo Google Fonts |
 | Estilo | CSS puro com tokens em variáveis (sem framework de CSS) |
 
 ## Como rodar
@@ -106,6 +115,7 @@ Se a porta estiver ocupada, o Vite escolhe outra e mostra o endereço no termina
 ```
 site-compiled/
 ├── demo/                     vídeo de demonstração e poster
+├── design-system/            cores, tipografia, espaço, movimento, temas e componentes, em .md
 ├── docs/                     capturas usadas neste README
 ├── public/
 │   ├── favicon.svg
@@ -124,10 +134,14 @@ site-compiled/
 │   │   └── global.css        estilos das seções
 │   └── components/
 │       ├── Header.tsx        navbar (+ header.css)
-│       ├── Reveal.tsx        entradas em cascata reaproveitáveis
+│       ├── Reveal.tsx        entradas em cascata, títulos e marca-texto
+│       ├── Splash.tsx        abertura com o ∞
+│       ├── ThemeToggle.tsx   botão de tema
+│       ├── logo/             ∞ e palavra "compiled" com traçado animado
 │       ├── glass/            superfície de vidro da navbar
-│       ├── hero/             Hero, grade de calor, texto que decodifica, relógio
-│       └── sections/         About, Talk, Team, Origin, Globe, Join, Footer
+│       ├── hero/             Hero, grade de calor, relógio
+│       └── sections/         About, Talk, Team, Origin, BrazilMap, Join, Footer
+│   └── lib/                  tema (claro e escuro) e scroll suave
 └── index.html                meta tags, fontes e favicon
 ```
 
@@ -152,10 +166,10 @@ Os recortes de detalhe da galeria ficam em `global.css`, nas regras `.gallery__c
 
 Tudo vem de **`src/styles/tokens.css`**, em duas camadas:
 
-1. **Primitivos:** a paleta tirada da logo e da ilustração (`--c-night-800`, `--c-green-400`...).
-2. **Papéis:** o que os componentes usam (`--bg`, `--ink`, `--accent`, `--surface`...).
+1. **Primitivos:** a paleta crua (`--c-warm-*`, `--c-purple-*`, `--c-green-*`).
+2. **Papéis:** o que os componentes usam (`--bg`, `--ink`, `--heading`, `--primary`, `--accent`...), definidos para cada tema.
 
-Para mudar o verde de destaque, por exemplo, troque `--c-green-400`. O espaçamento segue uma grade de 4 px (`--sp-4` a `--sp-160`).
+A cor segue a regra 60-30-10: cinza quente, roxo e o verde da logo. O espaçamento segue uma grade de 4 px. Tudo isso está documentado, com código, na pasta [`design-system/`](design-system/README.md).
 
 ### Ajustar o zoom da hero
 

@@ -4,48 +4,55 @@
   top: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--sp-32);
+  align-items: center;
+  gap: var(--sp-48);
   height: 100svh;
-  padding: 128px var(--page-inset) var(--sp-64);
+  padding: 128px var(--page-inset) 0;
   overflow: hidden;
   background: var(--bg);
 }
 .hero__field { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .hero__field-canvas { display: block; width: 100%; height: 100%; }
-.hero__head, .hero__lower { position: relative; z-index: 1; width: 100%; max-width: var(--page-max); margin-inline: auto; }
 
-.hero__title { margin: 0; font-size: clamp(44px, 7vw, 104px); font-weight: 500; line-height: .96; letter-spacing: -.055em; }
-.hero__line { display: flex; flex-wrap: wrap; column-gap: .24em; }
+/* Layout: tagline, apoio e ações centralizados no topo; a sala é a peça central embaixo,
+   grande e cortada pela borda da tela, como uma janela que sobe. A TV fica no eixo central,
+   então o zoom entra reto nela. */
+.hero__head { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: var(--sp-24); width: 100%; max-width: var(--page-max); text-align: center; }
+.hero__title { margin: 0; color: var(--heading); font-family: var(--font-display); font-stretch: var(--display-stretch); font-size: clamp(52px, 7.2vw, 108px); font-weight: var(--fw-display); word-spacing: var(--display-word-gap); line-height: var(--lh-display); letter-spacing: var(--tr-display); }
+.hero__line { display: flex; flex-wrap: wrap; justify-content: center; column-gap: .24em; }
 .hero__mask { display: inline-block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; vertical-align: bottom; }
 .hero__word { display: inline-block; will-change: transform; }
-.hero__word--pixel { font-family: var(--font-pixel); font-size: .74em; font-weight: 400; letter-spacing: -.02em; color: var(--accent); }
+.hero__body { max-width: 40ch; margin: 0; color: var(--ink-muted); font-size: var(--fs-20); line-height: var(--lh-20); letter-spacing: var(--tr-ui); text-wrap: balance; }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-12) var(--sp-24); margin-top: var(--sp-8); }
 
-.hero__lower {
-  display: grid;
+.hero__stage {
+  position: relative;
+  z-index: 1;
+  container-type: size;
   flex: 1;
   min-height: 0;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: var(--sp-48);
-  align-items: center;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
 }
-.hero__aside { display: flex; flex-direction: column; gap: var(--sp-32); padding-bottom: var(--sp-8); }
-.hero__body { max-width: 30ch; margin: 0; color: var(--ink-muted); font-size: var(--fs-20); line-height: var(--lh-20); letter-spacing: -.02em; text-wrap: pretty; }
-.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-12) var(--sp-24); }
-
-.hero__stage { container-type: size; height: 100%; min-height: 0; display: flex; align-items: flex-end; justify-content: flex-end; }
-.room { position: relative; width: min(100cqw, 100cqh * 379 / 216); aspect-ratio: 379 / 216; }
+/* a base da sala some no fundo em vez de bater na borda da tela. É uma camada por cima,
+   não uma máscara: máscara recortaria a sala quando ela cresce no zoom. */
+.hero__base-fade { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 24svh; background: linear-gradient(to bottom, transparent, var(--bg)); pointer-events: none; }
+/* largura: cabe na tela, até 1120, e sempre mostra a TV inteira (ela termina a 62% da altura da arte) */
+.room { position: relative; flex-shrink: 0; width: min(100cqw, 1120px, 100cqh * 2.83); aspect-ratio: 379 / 216; }
 .room__art { position: relative; width: 100%; height: 100%; }
 .room__art > img { display: block; width: 100%; height: 100%; image-rendering: pixelated; box-shadow: 0 0 0 1px var(--line), var(--shadow-2); }
 
-.room__clock-face { position: absolute; background: var(--c-night-800); }
+.room__clock-face { position: absolute; background: var(--art-screen); }
 .room__clock-slot { position: absolute; display: block; }
 .room__clock { display: block; width: 100%; height: 100%; fill: var(--clock-digit); }
 .room__led { position: absolute; background: var(--accent); animation: led 1.2s steps(1) infinite; }
 @keyframes led { 50% { opacity: .2; } }
 
 /* TV: liga como CRT e o terminal digita linha a linha */
-.room__screen { position: absolute; overflow: hidden; container-type: inline-size; background: var(--c-night-800); }
-.room__screen::after { content: ""; position: absolute; inset: 0; background: var(--c-paper-50); opacity: 0; transform: scale(0, .01); pointer-events: none; }
+.room__screen { position: absolute; overflow: hidden; container-type: inline-size; background: var(--bg); } /* mesma cor do fundo: o zoom termina "dentro" da página */
+.room__screen::after { content: ""; position: absolute; inset: 0; background: var(--ink); opacity: 0; transform: scale(0, .01); pointer-events: none; }
 .room__screen[data-on='true']::after { animation: crt 700ms var(--ease-out) both; }
 @keyframes crt {
   0% { opacity: 1; transform: scale(0, .01); }
@@ -58,16 +65,16 @@
 .room__screen[data-on='true'] .tv { opacity: 1; transition: opacity 200ms linear 450ms; }
 .tv__term { display: flex; flex-direction: column; gap: 1.2cqi; }
 .tv__line { margin: 0; width: max-content; max-width: 100%; color: var(--ink-muted); font-family: var(--font-mono); font-size: 3.4cqi; line-height: 1.3; white-space: nowrap; clip-path: inset(0 100% 0 0); }
-.room__screen[data-on='true'] .tv__line { animation: type 520ms steps(24, end) both; animation-delay: calc(700ms + var(--d) * 420ms); }
+.room__screen[data-on='true'] .tv__line { animation: type 620ms steps(32, end) both; animation-delay: calc(700ms + var(--d) * 420ms); }
 @keyframes type { to { clip-path: inset(0 0 0 0); } }
-.tv__prompt { color: var(--accent); }
-.tv__line--ok { color: var(--accent); }
+.tv__prompt { color: var(--accent-ink); }
+.tv__line--ok { color: var(--accent-ink); }
 .tv__lema { display: flex; flex-wrap: wrap; gap: 0 4cqi; margin: 0; color: var(--ink); font-family: var(--font-pixel); font-size: 8.4cqi; line-height: 1.05; }
 .tv__lema span { opacity: 0; }
-.room__screen[data-on='true'] .tv__lema span { animation: lema 300ms steps(3, end) both; animation-delay: calc(2.1s + var(--i, 0) * 120ms); }
+.room__screen[data-on='true'] .tv__lema span { animation: lema 300ms steps(3, end) both; animation-delay: calc(2.9s + var(--i, 0) * 120ms); }
 .tv__lema span:nth-child(2) { --i: 1; } .tv__lema span:nth-child(3) { --i: 2; } .tv__lema span:nth-child(4) { --i: 3; }
 @keyframes lema { from { opacity: 0; } to { opacity: 1; } }
-.tv__lema span:nth-child(even) { color: var(--accent); }
+.tv__lema span:nth-child(even) { color: var(--accent-ink); }
 .tv__cursor { display: inline-block; width: .5em; height: .8em; margin-left: .12em; background: var(--accent); vertical-align: baseline; animation: led 1s steps(1) infinite; }
 
 /* Pontos clicáveis na arte: pôsteres, livros, globo, servidor */
@@ -95,33 +102,24 @@
 
 .hero__lema { position: absolute; z-index: 1; inset: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 0 .5em; margin: 0; padding: 0 var(--page-inset); color: var(--ink); font-family: var(--font-pixel); font-size: clamp(40px, 9vw, 136px); line-height: 1.1; text-align: center; pointer-events: none; }
 .hero__lema span { display: inline-block; }
-.hero__lema span:nth-child(even) { color: var(--accent); }
-.hero__hint { position: absolute; z-index: 1; left: 0; right: 0; bottom: var(--sp-20); display: flex; justify-content: center; pointer-events: none; }
-.hero__hint a { display: inline-flex; align-items: center; gap: var(--sp-8); min-height: 32px; padding: 0 var(--sp-12); color: var(--ink-subtle); font-family: var(--font-mono); font-size: var(--fs-12); pointer-events: auto; transition: color var(--dur-2) var(--ease-out); }
-.hero__hint a:hover { color: var(--ink); }
-.hero__hint svg { animation: nudge 1.6s var(--ease-out) infinite; }
-@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+.hero__lema span:nth-child(even) { color: var(--accent-ink); }
 
 @media (max-width: 960px) {
-  .hero__lower { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: var(--sp-32); }
-  .hero__stage { justify-content: center; align-items: center; }
-  .hero__body { max-width: 40ch; font-size: var(--fs-18); line-height: var(--lh-18); }
+  .hero__body { font-size: var(--fs-18); line-height: var(--lh-18); }
 }
 @media (max-width: 720px) {
-  .hero__sticky { padding-top: 104px; padding-bottom: var(--sp-64); gap: var(--sp-24); }
-  .hero__title { font-size: clamp(32px, 9.4vw, 44px); }
-  .hero__lower { gap: var(--sp-24); }
-  .hero__aside { gap: var(--sp-24); }
+  .hero__sticky { padding-top: 104px; gap: var(--sp-32); }
+  .hero__title { font-size: clamp(44px, 13vw, 64px); }
+  .hero__head { gap: var(--sp-16); }
   .hero__body { font-size: var(--fs-16); line-height: var(--lh-16); }
+  .hero__stage { margin-inline: calc(var(--page-inset) * -1); width: calc(100% + var(--page-inset) * 2); }
   .room__tip { display: none; }
-  .hero__lower { grid-template-rows: auto minmax(0, 1fr); }
-  .hero__stage { align-items: center; margin-inline: calc(var(--page-inset) * -1); }
 }
 
 .hero[data-reduce] { height: auto; }
 .hero[data-reduce] .hero__sticky { position: relative; min-height: 100svh; height: auto; }
 @media (prefers-reduced-motion: reduce) {
-  .room__led, .tv__cursor, .hero__hint svg, .room__spot { animation: none; }
+  .room__led, .tv__cursor, .room__spot { animation: none; }
   .tv__line, .tv__lema span { clip-path: none; opacity: 1; animation: none !important; }
   .room__screen::after { display: none; }
   .tv { opacity: 1; }

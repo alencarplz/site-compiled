@@ -1,19 +1,20 @@
 // Grade de pixels que esquenta onde o cursor passa e esfria sozinha.
 // Ideia do "Agency Hero / kiln-pixel-heat-hero" (Clevision, 21st.dev), reescrita do zero.
 import { useEffect, useRef } from 'react'
+import { onThemeChange } from '../../lib/theme'
 
 const CELL = 16 // múltiplo do pixel da ilustração escalada
 const GAP = 4
 const RADIUS = 5 // em células
 const DECAY = 0.94
 
-// rampa: escuro, roxo da parede, verde do ∞, verde claro
-const RAMP: [number, number, number][] = [
-  [36, 26, 63],
-  [58, 68, 102],
-  [108, 214, 82],
-  [200, 245, 186],
-]
+// rampa de calor: vem do token --field-ramp de cada tema (frio, roxo, verde do ∞, ponta)
+let RAMP: [number, number, number][] = [[44, 43, 40], [59, 36, 102], [126, 217, 87], [201, 242, 184]]
+function readRamp() {
+  const raw = getComputedStyle(document.documentElement).getPropertyValue('--field-ramp')
+  const hex = raw.match(/#[0-9a-f]{6}/gi)
+  if (hex && hex.length >= 2) RAMP = hex.map((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) as [number, number, number])
+}
 function ramp(t: number) {
   const x = Math.min(0.999, Math.max(0, t)) * (RAMP.length - 1)
   const i = Math.floor(x)
@@ -128,6 +129,8 @@ export function PixelField({ className }: { className?: string }) {
 
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake() })
     io.observe(canvas)
+    readRamp()
+    const offTheme = onThemeChange(() => { readRamp(); draw() })
     resize()
     const ro = new ResizeObserver(resize)
     ro.observe(canvas)
@@ -136,6 +139,7 @@ export function PixelField({ className }: { className?: string }) {
       document.addEventListener('pointerleave', onLeave)
     }
     return () => {
+      offTheme()
       cancelAnimationFrame(raf)
       io.disconnect()
       ro.disconnect()

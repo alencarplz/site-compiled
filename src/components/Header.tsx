@@ -4,6 +4,9 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'framer-motion'
 import { ArrowUpRight, ChevronDown } from 'lucide-react'
 import GlassSurface from './glass/GlassSurface'
+import { LogoWord } from './logo/LogoWord'
+import { InfinityMark } from './logo/InfinityMark'
+import { ThemeToggle } from './ThemeToggle'
 import { nav } from '../content'
 import './header.css'
 
@@ -115,7 +118,7 @@ export function Header({ ready }: { ready: boolean }) {
             blueOffset={8}
           />
           <motion.a className="site-header__name" href="#home" aria-label="Compiled, voltar ao início" variants={enterItem}>
-            <img className="site-header__mark" src="/img/logo-mark.png" alt="" width={44} height={20} />
+            <InfinityMark className="site-header__mark" play={ready} duration={0.9} delay={0.15} />
             <motion.span
               className="site-header__word-clip"
               initial={false}
@@ -125,7 +128,7 @@ export function Header({ ready }: { ready: boolean }) {
                 : { duration: 0.32, ease: easeIdaWidth }}
               aria-hidden="true"
             >
-              <img className="site-header__word" src="/img/logo-word.svg" alt="" width={WORD_WIDTH} height={24} />
+              <LogoWord className="site-header__word" play={ready} delay={0.35} stagger={0.08} draw={0.7} />
             </motion.span>
           </motion.a>
           <nav className="site-nav" aria-label="Navegação principal">
@@ -136,6 +139,7 @@ export function Header({ ready }: { ready: boolean }) {
             ))}
           </nav>
           <motion.div className="site-header__actions" variants={enterItem}>
+            <ThemeToggle />
             <a className="glass-action glass-action--nav" href="#participar" aria-current={isCurrent('#participar')}>
               <span>Quero participar</span>
               <ArrowUpRight className="glass-action__arrow" aria-hidden="true" size={16} strokeWidth={1.8} />

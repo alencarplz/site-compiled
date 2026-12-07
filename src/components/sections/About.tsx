@@ -63,7 +63,7 @@ export function About() {
 
         <Cascade className="why" stagger={0.1}>
           <div className="why__head">
-            <LinesTitle className="h2" lines={['A comunidade', 'acelera o resto']} />
+            <LinesTitle className="h2" lines={['A comunidade', 'acelera o resto']} highlight="acelera" />
             <Item as="p" className="lead">{why.body}</Item>
           </div>
           <div className="bento">

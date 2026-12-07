@@ -1,13 +1,13 @@
 import { origin } from '../../content'
 import { Cascade, Item, LinesTitle } from '../Reveal'
-import { Globe } from './Globe'
+import { BrazilMap } from './BrazilMap'
 
 export function Origin() {
   return (
     <section id="origem" className="section origin">
       <div className="wrap origin__grid">
         <Cascade className="origin__text" stagger={0.08}>
-          <LinesTitle className="h2" lines={origin.title} />
+          <LinesTitle className="h2" lines={origin.title} highlight={origin.highlight} />
           <Item as="p" className="lead">{origin.body}</Item>
           <Item as="dl" className="facts">
             {origin.facts.map((f) => (
@@ -18,11 +18,10 @@ export function Origin() {
             ))}
           </Item>
         </Cascade>
-        <Cascade className="origin__globe" amount={0.3}>
+        <Cascade className="origin__map" amount={0.3}>
           <Item y={40}>
-            <Globe lat={origin.lat} lon={origin.lon} label="Globo de pontos girando, com um marcador verde na Paraíba. Arraste ou use as setas para girar." />
+            <BrazilMap label="Mapa do Brasil em pontos, com a Paraíba em verde e um marcador em João Pessoa." />
           </Item>
-          <Item as="p" className="caption origin__hint">Arraste para girar</Item>
         </Cascade>
       </div>
     </section>

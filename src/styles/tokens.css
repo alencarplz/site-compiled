@@ -1,59 +1,66 @@
 /* Compiled · tokens
-   Camada 1: primitivos (paleta tirada da logo e da ilustração da sala).
-   Camada 2: papéis semânticos. Componentes só usam a camada 2. */
+   Documentação completa em design-system/ (raiz do repositório).
+
+   Camada 1: primitivos. Valores crus, com nome de cor e tom. Nenhum componente usa direto.
+   Camada 2: papéis. O que os componentes usam (--bg, --ink, --accent...). Mudam por tema.
+   Regra 60-30-10 (cores da identidade no Instagram @compiled.ifpb):
+     60% cinza quente: fundo e superfícies
+     30% roxo: títulos, botão principal, cards de marca, logo
+     10% verde do ∞: marca-texto, destaques, estados ativos */
+
 :root {
-  /* primitivos */
-  --c-night-900: #0c0818;
-  --c-night-800: #120c22; /* tela da TV da ilustração, fundo da página */
-  --c-night-700: #1a1330;
-  --c-night-600: #241a3f;
-  --c-wall-700: #262b44;
-  --c-wall-500: #3a4466;
-  --c-paper-50: #f3eefa; /* branco da logo */
-  --c-paper-300: #c4bbd9;
-  --c-paper-400: #a197bd;
-  --c-green-400: #6cd652; /* verde do ∞ */
-  --c-green-300: #9be786;
-  --c-green-900: #0d1f08;
+  /* ---------- primitivos: cinza quente ---------- */
+  --c-warm-0: #fdfcfa;
+  --c-warm-50: #f8f6f2;
+  --c-warm-100: #efebe5;
+  --c-warm-200: #e2ddd4;
+  --c-warm-300: #b8b2a8;
+  --c-warm-400: #a39d93;
+  --c-warm-500: #68625a;
+  --c-warm-600: #4a4743;
+  --c-warm-700: #33312e;
+  --c-warm-800: #292826;
+  --c-warm-850: #201f1d;
+  --c-warm-900: #191817;
+  --c-warm-925: #1c1b19; /* texto do modo claro */
+  --c-warm-950: #121110;
+  --c-warm-25: #f5f2ec; /* texto claro do modo escuro */
+
+  /* ---------- primitivos: roxo da identidade ---------- */
+  --c-purple-950: #1c1230;
+  --c-purple-900: #2a1b47;
+  --c-purple-850: #2e2150;
+  --c-purple-800: #3b2466; /* roxo dos títulos nos posts */
+  --c-purple-700: #5b4386;
+  --c-purple-600: #6e5398;
+  --c-purple-400: #8c6eba; /* lilás dos posts */
+  --c-purple-300: #b9a6e0;
+  --c-purple-200: #c9b8f5;
+  --c-purple-100: #e9e2f6;
+
+  /* ---------- primitivos: verde do ∞ ---------- */
+  --c-green-50: #effbe9;
+  --c-green-300: #a6e88f;
+  --c-green-400: #7ed957; /* o ∞ dos posts: o 10% */
+  --c-green-700: #276f17; /* verde para texto sobre fundo claro (AA) */
+  --c-green-900: #0b3014;
+
+  /* ---------- primitivos: ilustração em pixel art (só para a arte) ---------- */
+  --c-night-800: #120c22;
+  --c-pixel-digit: #7ed957;
   --c-book-green: #2f9e5a;
   --c-book-purple: #68386c;
   --c-book-orange: #f4b041;
   --c-book-blue: #2a6fb0;
   --c-book-pink: #b6508a;
 
-  /* papéis */
-  --bg: var(--c-night-800);
-  --bg-sunken: var(--c-night-900);
-  --surface: var(--c-night-700);
-  --surface-raised: var(--c-night-600);
-  --ink: var(--c-paper-50);
-  --ink-muted: var(--c-paper-300);
-  --ink-subtle: var(--c-paper-400);
-  --line: rgb(243 238 250 / 0.1);
-  --line-strong: rgb(243 238 250 / 0.22);
-  --accent: var(--c-green-400);
-  --accent-soft: rgb(108 214 82 / 0.14);
-  --on-accent: var(--c-green-900);
-  --focus: var(--c-green-300);
-  --white: #fff;
-  --veil-1: rgb(255 255 255 / 0.06);
-  --veil-2: rgb(255 255 255 / 0.12);
-  --veil-3: rgb(255 255 255 / 0.16);
-  --accent-veil: rgb(108 214 82 / 0.1);
-  --accent-ring: rgb(108 214 82 / 0.7);
-  --clock-digit: #7ed957; /* verde dos dígitos da ilustração */
-  --scrim-strong: rgb(12 8 24 / 0.92);
-  --scrim-soft: rgb(12 8 24 / 0.5);
-  --shadow-ink: rgb(0 0 0 / 0.35);
-  --shine: rgb(18 12 34 / 0.12);
-  --panel: rgb(26 19 48 / 0.97);
-  --shadow-nav: 0 3px 8px rgb(0 0 0 / .25), 0 10px 26px rgb(0 0 0 / .4), inset 0 1px rgb(255 255 255 / .12);
-
-  /* tipografia */
+  /* ---------- tipografia ---------- */
+  --font-display: 'Archivo', 'Geist', ui-sans-serif, sans-serif; /* usada condensada (62%) e pesada, como nos posts */
   --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, monospace;
   --font-pixel: 'Silkscreen', 'Geist Mono', monospace;
 
+  /* tamanho e altura de linha andam juntos; altura sempre múltipla de 4 */
   --fs-12: 12px; --lh-12: 16px;
   --fs-14: 14px; --lh-14: 20px;
   --fs-16: 16px; --lh-16: 24px;
@@ -61,11 +68,28 @@
   --fs-20: 20px; --lh-20: 28px;
   --fs-24: 24px; --lh-24: 32px;
   --fs-32: 32px; --lh-32: 36px;
+  /* display: fluidos, com altura de linha relativa */
   --fs-display-s: clamp(40px, 6vw, 64px);
   --fs-display: clamp(44px, 7.6vw, 112px);
   --fs-mega: clamp(64px, 16vw, 240px);
+  --lh-display: .92;
+  --lh-display-s: .96;
+  --display-stretch: 62%;
+  --display-word-gap: .08em; /* condensada precisa de mais ar entre palavras */
 
-  /* espaço (grade de 4) */
+  --fw-regular: 400;
+  --fw-book: 450;
+  --fw-medium: 500;
+  --fw-strong: 540;
+  --fw-display: 700;
+
+  --tr-display: -.01em; /* condensada: quase sem aperto */
+  --tr-title: -.045em;
+  --tr-heading: -.03em;
+  --tr-ui: -.02em;
+  --tr-pixel: -.02em;
+
+  /* ---------- espaço: grade de 4 ---------- */
   --sp-4: 4px; --sp-8: 8px; --sp-12: 12px; --sp-16: 16px; --sp-20: 20px;
   --sp-24: 24px; --sp-32: 32px; --sp-40: 40px; --sp-48: 48px; --sp-64: 64px;
   --sp-80: 80px; --sp-96: 96px; --sp-128: 128px; --sp-160: 160px;
@@ -73,15 +97,17 @@
   --page-max: 1312px;
   --section-y: clamp(96px, 14vw, 160px);
 
-  /* forma */
+  /* ---------- forma ---------- */
   --radius-4: 4px; --radius-8: 8px; --radius-12: 12px; --radius-16: 16px;
   --radius-24: 24px; --radius-28: 28px; --radius-32: 32px; --radius-pill: 999px;
 
-  /* sombra */
-  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.28);
-  --shadow-2: 0 2px 4px rgb(0 0 0 / 0.3), 0 24px 64px rgb(0 0 0 / 0.45);
+  /* ---------- controles ---------- */
+  --control-s: 40px;
+  --control-m: 48px;
+  --control-l: 56px;
+  --icon-s: 16px; --icon-m: 20px; --icon-l: 24px;
 
-  /* movimento (mesmos nomes do portfólio) */
+  /* ---------- movimento ---------- */
   --dur-1: 120ms;
   --dur-2: 200ms;
   --dur-3: 320ms;
@@ -89,5 +115,87 @@
   --ease-out: cubic-bezier(.22, 1, .36, 1);
   --ease-in: cubic-bezier(.4, 0, 1, 1);
   --ease-standard: cubic-bezier(.4, 0, .2, 1);
+  --ease-spring: cubic-bezier(.2, .8, .2, 1);
   --steps-pixel: steps(4, end);
+  --pixel-lift: 4px; /* deslocamento da sombra em pixel no hover */
+
+  /* ---------- fixos nos dois temas ---------- */
+  --accent: var(--c-green-400);
+  --on-accent: var(--c-green-900);
+  --accent-veil: rgb(126 217 87 / .1);
+  --accent-ring: rgb(126 217 87 / .7);
+  --mark-bg: var(--accent);
+  --mark-ink: var(--c-purple-900);
+  --on-brand: var(--c-warm-25);
+  --on-brand-muted: var(--c-purple-200);
+  --scrim-strong: rgb(18 17 16 / .88);
+  --scrim-soft: rgb(18 17 16 / .45);
+  --on-scrim: var(--c-warm-25);
+  --on-scrim-muted: var(--c-warm-200);
+  --white: #fff;
+  --shadow-ink: rgb(0 0 0 / .35);
+  --shine: rgb(18 17 16 / .12);
+  --art-screen: var(--c-night-800);
+  --clock-digit: var(--c-pixel-digit);
+}
+
+/* ---------- papéis: tema escuro (padrão) ---------- */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: var(--c-warm-850);
+  --bg-sunken: var(--c-warm-900);
+  --surface: var(--c-warm-800);
+  --ink: var(--c-warm-25);
+  --ink-strong: var(--white);
+  --ink-muted: var(--c-warm-300);
+  --ink-subtle: var(--c-warm-400);
+  --heading: var(--ink);
+  --logo-ink: var(--ink);
+  --primary: var(--c-purple-200);
+  --primary-hover: var(--c-purple-100);
+  --on-primary: var(--c-purple-900);
+  --brand-surface: var(--c-purple-850);
+  --accent-ink: var(--c-green-400);
+  --focus: var(--c-green-300);
+  --line: rgb(245 242 236 / .1);
+  --line-strong: rgb(245 242 236 / .22);
+  --veil-1: rgb(245 242 236 / .06);
+  --veil-2: rgb(245 242 236 / .12);
+  --veil-3: rgb(245 242 236 / .16);
+  --panel: rgb(41 40 38 / .97);
+  --shadow-1: 0 1px 2px rgb(0 0 0 / .3), 0 8px 24px rgb(0 0 0 / .28);
+  --shadow-2: 0 2px 4px rgb(0 0 0 / .3), 0 24px 64px rgb(0 0 0 / .45);
+  --shadow-nav: 0 4px 8px rgb(0 0 0 / .25), 0 12px 28px rgb(0 0 0 / .4), inset 0 1px rgb(255 255 255 / .1);
+  --field-ramp: #2c2b28, #3b2466, #7ed957, #c9f2b8;
+}
+
+/* ---------- papéis: tema claro ---------- */
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: var(--c-warm-50);
+  --bg-sunken: var(--c-warm-100);
+  --surface: var(--c-warm-100);
+  --ink: var(--c-warm-925);
+  --ink-strong: var(--c-warm-950);
+  --ink-muted: var(--c-warm-600);
+  --ink-subtle: var(--c-warm-500);
+  --heading: var(--c-purple-800);
+  --logo-ink: var(--c-purple-800);
+  --primary: var(--c-purple-800);
+  --primary-hover: var(--c-purple-900);
+  --on-primary: var(--white);
+  --brand-surface: var(--c-purple-800);
+  --accent-ink: var(--c-green-700);
+  --focus: var(--c-green-700);
+  --line: rgb(28 27 25 / .1);
+  --line-strong: rgb(28 27 25 / .22);
+  --veil-1: rgb(28 27 25 / .05);
+  --veil-2: rgb(28 27 25 / .09);
+  --veil-3: rgb(28 27 25 / .13);
+  --panel: rgb(253 252 250 / .97);
+  --shadow-1: 0 1px 2px rgb(60 50 40 / .08), 0 8px 24px rgb(60 50 40 / .1);
+  --shadow-2: 0 2px 4px rgb(60 50 40 / .06), 0 24px 64px rgb(60 50 40 / .14);
+  --shadow-nav: 0 4px 8px rgb(60 50 40 / .06), 0 12px 28px rgb(60 50 40 / .1), inset 0 1px rgb(255 255 255 / .8);
+  --field-ramp: #e6e1d8, #c9b8f5, #7ed957, #3b2466;
 }

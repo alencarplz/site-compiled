@@ -19,7 +19,7 @@ export function Talk() {
             <span className="talk__year">{talk.year}</span>
           </Item>
           <div className="talk__intro">
-            <LinesTitle className="h2" lines={['Construindo carreira', 'internacional em computação']} />
+            <LinesTitle className="h2" lines={['Construindo carreira', 'internacional em computação']} highlight="internacional" />
             <Item as="p" className="lead">{talk.body}</Item>
             <Item as="ul" className="talk__meta">
               <li><Mic aria-hidden="true" size={20} strokeWidth={1.6} />{talk.speakers.join(' e ')}</li>

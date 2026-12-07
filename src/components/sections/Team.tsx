@@ -8,7 +8,7 @@ export function Team() {
     <section id="diretoria" className="section team">
       <div className="wrap">
         <div className="team__head">
-          <LinesTitle className="h2" lines={['Quem faz a Compiled acontecer']} />
+          <LinesTitle className="h2" lines={['Quem faz a Compiled acontecer']} highlight="acontecer" />
           <p className="lead">Os cinco co-fundadores por trás da Compiled no IFPB Campus João Pessoa.</p>
         </div>
         <Cascade as="ul" className="team__list" stagger={0.09} amount={0.15}>

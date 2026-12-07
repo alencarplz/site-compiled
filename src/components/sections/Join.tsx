@@ -67,7 +67,7 @@ export function Join() {
       <div className="wrap">
         <div className="join__top">
           <div className="join__intro">
-            <LinesTitle className="h2 h2--big" lines={join.title} />
+            <LinesTitle className="h2 h2--big" lines={join.title} highlight={join.highlight} />
             <p className="lead">{join.body}</p>
           </div>
           <Cascade as="ol" className="steps" stagger={0.1}>

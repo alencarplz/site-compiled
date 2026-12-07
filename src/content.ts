@@ -16,8 +16,12 @@ export const links = {
 }
 
 export const hero = {
-  title: ['Alguém precisava dar', 'o primeiro passo.'],
-  body: 'Então nós decidimos ser esse alguém. Estudantes do IFPB aprendendo e construindo juntos.',
+  // a bio do Instagram (@compiled.ifpb): diz o que a Compiled é. Uma linha por item.
+  title: ['Comunidade acadêmica', 'de computação do\u00a0IFPB.'], // \u00a0: "IFPB." nunca fica sozinho na linha
+  highlight: 'computação',
+  body: 'Feita por estudantes, aberta a todos os cursos.',
+  // o que o terminal da TV digita
+  terminal: ['alguém precisava dar o primeiro passo.', 'então nós decidimos ser esse alguém.'],
   cta: 'Quero participar',
   secondary: 'Ver a primeira palestra',
 }
@@ -83,14 +87,13 @@ export const timeline = [
 
 export const origin = {
   title: ['Da Paraíba', 'para o mundo'],
+  highlight: 'mundo',
   body: 'A Compiled nasceu na Unidade Acadêmica de Informática do IFPB Campus João Pessoa, reunindo estudantes de Redes de Computadores e dos cursos de computação.',
   facts: [
     { k: 'Instituição', v: 'IFPB · Campus João Pessoa' },
     { k: 'Endereço', v: 'Av. Primeiro de Maio, 720 · Jaguaribe, João Pessoa (PB)' },
     { k: 'Coordenadas', v: '07°08′07″S · 34°52′24″W' },
   ],
-  lat: -7.13,
-  lon: -34.87,
 }
 
 export const team = [
@@ -103,6 +106,7 @@ export const team = [
 
 export const join = {
   title: ['Quer somar', 'na Compiled?'],
+  highlight: 'Compiled',
   body: 'Não importa se é seu primeiro dia de aula ou se você já tem projetos rodando. Participe dos encontros, proponha talks, entre nos grupos de estudo e ajude a organizar as próximas edições.',
   steps: [
     { title: 'Acompanhe os canais oficiais', body: 'Datas de palestras, rodas de conversa e chamadas para projetos.' },
